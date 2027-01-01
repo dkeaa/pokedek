@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pokedek | Anniversary Limited Edition</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <strong>Poke<span>dek</span></strong>
+      <a href="#keranjang">Keranjang (<b id="jumlah">0</b>)</a>
+    </nav>
+    <header>
+      <div>
+        <p class="label">Anniversary Limited Edition</p>
+        <h1>Legenda yang layak kamu simpan</h1>
+        <p>
+          Enam karakter ikonik dalam koleksi perayaan berjumlah terbatas. Pilih
+          favoritmu, atau biarkan keberuntungan yang memilih.
+        </p>
+        <a class="tombol" href="#koleksi">Jelajahi koleksi</a>
+        <a class="tombol garis" href="#gacha">Uji keberuntungan</a>
+      </div>
+      <div id="pajang"></div>
+    </header>
+    <div class="pita" aria-hidden="true">
+      <p>
+        ✦ Anniversary Limited Edition ✦ Stok terbatas ✦ Mewtwo hanya 1 keping ✦
+        Gacha maksimal 5 kali ✦ Anniversary Limited Edition ✦ Stok terbatas ✦
+      </p>
+    </div>
+    <ul class="janji">
+      <li><b>Stok terbatas</b>Tidak diisi ulang setelah habis.</li>
+      <li><b>Pilih sendiri</b>Yang kamu lihat, itu yang kamu beli.</li>
+      <li><b>Gacha transparan</b>Peluang tiap kartu ditampilkan terbuka.</li>
+    </ul>
+    <main>
+      <section id="gacha">
+        <h2>Gacha Anniversary</h2>
+        <p>
+          Rp350.000 per tarikan, maksimal 5 kali. Peluang mendapat kartu Rare
+          80%, jadi kalau mengincar karakter tertentu, beli langsung lebih
+          pasti. Gacha ditutup jika salah satu kartu Rare habis.
+        </p>
+        <div id="hasil" aria-live="polite">?</div>
+        <button id="tarik">Tarik gacha</button>
+        <ul id="rate"></ul>
+      </section>
+      <section id="koleksi">
+        <h2>Koleksi Anniversary</h2>
+        <p>Dari sahabat pertama hingga sang legenda.</p>
+        <div id="filter">
+          <button data-kelas="Semua">Semua</button
+          ><button data-kelas="Rare">Rare</button
+          ><button data-kelas="Super Rare">Super Rare</button
+          ><button data-kelas="Ultra Rare">Ultra Rare</button
+          ><button data-kelas="Legendary">Legendary</button>
+        </div>
+        <div id="produk"></div>
+      </section>
+      <section>
+        <h2>Album kolektor</h2>
+        <p class="tengah" id="progres-album"></p>
+        <div id="album"></div>
+      </section>
+      <section>
+        <h2>Jejak sebuah legenda</h2>
+        <div class="jejak">
+          <article>
+            <b>1996</b>
+            <p>Game Pokémon pertama dan permainan kartunya lahir di Jepang.</p>
+          </article>
+          <article>
+            <b>1999</b>
+            <p>Demam kartu Pokémon menyebar luas di Amerika Serikat.</p>
+          </article>
+          <article>
+            <b>2026</b>
+            <p>Pokémon genap berusia 30 tahun, inspirasi koleksi Pokedek.</p>
+          </article>
+        </div>
+      </section>
+      <section>
+        <h2>Pertanyaan kolektor</h2>
+        <details>
+          <summary>Lebih baik beli langsung atau gacha?</summary>
+          <p>
+            Beli langsung kalau sudah punya incaran. Gacha untuk kamu yang suka
+            kejutan, dengan risiko dapat kartu yang harganya di bawah biaya
+            tarikan.
+          </p>
+        </details>
+        <details>
+          <summary>Apakah stok akan diisi ulang?</summary>
+          <p>Tidak. Setelah habis, kartu berstatus habis terjual.</p>
+        </details>
+        <details>
+          <summary>Bagaimana cara merawat kartu?</summary>
+          <p>
+            Simpan dalam sleeve, hindari sinar matahari langsung dan tempat
+            lembap, dan pegang di bagian tepinya.
+          </p>
+        </details>
+      </section>
+      <section id="keranjang">
+        <h2>Keranjang kolektor</h2>
+        <ul id="isi"></ul>
+        <p id="total"></p>
+        <label for="nama">Nama pembeli</label>
+        <input id="nama" type="text" autocomplete="name" />
+        <p>Metode pembayaran</p>
+        <div class="metode">
+          <label
+            ><input type="radio" name="metode" value="QRIS" checked /><span
+              >📱 QRIS</span
+            ></label
+          >
+          <label
+            ><input type="radio" name="metode" value="Transfer Bank" /><span
+              >🏦 Transfer Bank</span
+            ></label
+          >
+          <label
+            ><input type="radio" name="metode" value="E-Wallet" /><span
+              >👛 E-Wallet</span
+            ></label
+          >
+        </div>
+        <button id="bayar">Lanjut ke pembayaran</button>
+        <p id="pesan" aria-live="polite"></p>
+      </section>
+    </main>
+    <footer>
+      <p>
+        Pokedek adalah toko penggemar (Deka Maulana 202533500213), tidak berafiliasi dengan pemilik merek
+        Pokémon. Pembayaran di situs ini simulasi.
+      </p>
+    </footer>
+    <div id="notif" role="status"></div>
+    <dialog id="dialog">
+      <div id="struk"></div>
+      <button id="konfirmasi">Bayar sekarang</button>
+      <button id="tutup" class="garis">Kembali</button>
+    </dialog>
+    <script src="script.js"></script>
+  </body>
+</html>
